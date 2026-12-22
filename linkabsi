@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل الحسابات الرسمي</title>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body {
+            background: linear-gradient(135deg, #0f0f13 0%, #1a1a24 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 15px;
+            position: relative;
+        }
+        .container { width: 100%; max-width: 600px; text-align: center; }
+        
+        .admin-lock-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #a0a0b0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+        .admin-lock-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.15); }
+        .admin-lock-btn.unlocked { color: #00f2fe; border-color: #00f2fe; }
+
+        .admin-panel {
+            display: none;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid #00f2fe;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: right;
+        }
+        .admin-panel h3 { margin-bottom: 15px; color: #00f2fe; font-size: 18px; text-align: center; }
+        .form-group { margin-bottom: 12px; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: #14141c;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+        .add-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            background: #00f2fe;
+            color: #000;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .add-btn:hover { background: #00c8d4; }
+
+        .profile-header { margin-bottom: 25px; margin-top: 15px; }
+        .profile-header h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; color: #f5f5f5; }
+        .profile-header p { color: #a0a0b0; font-size: 14px; }
+        
+        .tabs { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+        .tab-btn i { font-size: 20px; }
+        .tab-btn:hover { background: rgba(255, 255, 255, 0.15); transform: translateY(-2px); }
+        .tab-btn.active[data-filter="all"] { background: #ffffff; color: #0f0f13; }
+        .tab-btn.active[data-filter="tiktok"] { background: #00f2fe; color: #000000; box-shadow: 0 0 15px rgba(0, 242, 254, 0.4); }
+        .tab-btn.active[data-filter="instagram"] {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: #ffffff; border: none; box-shadow: 0 0 15px rgba(220, 39, 67, 0.4);
+        }
+        
+        .search-box { position: relative; margin-bottom: 25px; }
+        .search-box input {
+            width: 100%; padding: 14px 45px 14px 20px; border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.06);
+            color: #fff; font-size: 15px; outline: none; transition: 0.3s;
+        }
+        .search-box input:focus { border-color: #ffffff; background: rgba(255, 255, 255, 0.1); }
+        .search-box i { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: #a0a0b0; }
+        
+        .links-list { display: flex; flex-direction: column; gap: 12px; }
+        .link-card-wrapper { display: flex; align-items: center; gap: 10px; }
+        .link-card {
+            flex: 1;
+            display: flex; align-items: center; justify-content: space-between;
+            background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 20px; border-radius: 16px; text-decoration: none; color: #ffffff; transition: all 0.25s ease;
+        }
+        .link-card:hover { transform: scale(1.01); background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.3); }
+        .link-info { display: flex; align-items: center; gap: 15px; }
+        .platform-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .tiktok-icon { background: #000000; color: #00f2fe; border: 1px solid #00f2fe; }
+        .instagram-icon { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); color: #ffffff; }
+        .account-name { font-size: 16px; font-weight: 600; text-align: right; }
+        .account-handle { font-size: 13px; color: #a0a0b0; text-align: right; direction: ltr; }
+        .visit-arrow { color: #a0a0b0; font-size: 14px; }
+        .count-badge { margin-bottom: 15px; font-size: 13px; color: #a0a0b0; }
+        
+        .delete-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 16px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+        .delete-btn:hover { background: #ff6b81; }
+    </style>
+</head>
+<body>
+
+    <button class="admin-lock-btn" id="lockBtn" title="لوحة التحكم">
+        <i class="fa-solid fa-lock" id="lockIcon"></i>
+    </button>
+
+    <div class="container">
+        <div class="admin-panel" id="adminPanel">
+            <h3><i class="fa-solid fa-plus-circle"></i> إضافة حساب جديد</h3>
+            <div class="form-group">
+                <input type="text" id="accName" placeholder="اسم الحساب (مثلاً: حسابي الأساسي)">
+            </div>
+            <div class="form-group">
+                <input type="text" id="accHandle" placeholder="اليوزر (مثلاً: @zoro)">
+            </div>
+            <div class="form-group">
+                <select id="accPlatform">
+                    <option value="tiktok">تيك توك (TikTok)</option>
+                    <option value="instagram">إنستغرام (Instagram)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <input type="url" id="accUrl" placeholder="رابط الحساب (https://...)">
+            </div>
+            <button class="add-btn" id="addAccountBtn">إضافة للموقع الآن</button>
+        </div>
+
+        <div class="profile-header">
+            <h1>جميع حساباتنا الرسمية</h1>
+            <p>اختر المنصة لعرض الحسابات الخاصة بها</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-filter="all">
+                <i class="fa-solid fa-layer-group"></i> الكل
+            </button>
+            <button class="tab-btn" data-filter="tiktok">
+                <i class="fa-brands fa-tiktok"></i> تيك توك
+            </button>
+            <button class="tab-btn" data-filter="instagram">
+                <i class="fa-brands fa-instagram"></i> إنستغرام
+            </button>
+        </div>
+
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="ابحث عن اسم أو يوزر الحساب...">
+        </div>
+
+        <div class="count-badge" id="countBadge">جاري تحميل الحسابات...</div>
+        <div class="links-list" id="linksContainer"></div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://gstatic.com";
+        import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://gstatic.com";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDLe4HSm2uczDPF1EwHwuaMD20a_B-Xz80",
+            authDomain: "https://firebaseapp.com",
+            projectId: "absi1links",
+            storageBucket: "absi1links.firebasestorage.app",
+            messagingSenderId: "963506138865",
+            appId: "1:963506138865:web:dbdde397fbd1925707c350"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const accountsCol = collection(db, "accounts");
+
+        let allAccounts = [];
+        let currentFilter = 'all';
+        let isAdmin = false;
+        const ADMIN_PASS = "zoro3bsbts2007absi";
+
+        const container = document.getElementById('linksContainer');
+        const searchInput = document.getElementById('searchInput');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const countBadge = document.getElementById('countBadge');
+        const lockBtn = document.getElementById('lockBtn');
+        const lockIcon = document.getElementById('lockIcon');
