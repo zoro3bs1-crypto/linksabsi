@@ -1,5 +1,5 @@
 <!DOCTYPE html>
- <html lang="en" dir="ltr">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +9,7 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Rubik',system-ui,sans-serif}
 body{background-color:#080808;background-image:radial-gradient(circle at 85% 12%,rgba(220,20,20,.22) 0%,transparent 28%),radial-gradient(circle at 12% 75%,rgba(200,15,15,.16) 0%,transparent 32%),repeating-linear-gradient(125deg,rgba(255,255,255,.015) 0,rgba(255,255,255,.015) 2px,transparent 2px,transparent 14px);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:35px 15px;position:relative}
 .container{width:100%;max-width:620px;text-align:center}
-.admin-lock-btn{position:absolute;top:18px;right:18px;background:#121214;border:1px solid #2c2c32;color:#fff;width:40px;height:40px;border-radius:10px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;z-index:100}
+.admin-lock-btn{position:absolute;top:18px;right:18px;background:#121214;border:1px solid #2c2c32;color:#fff;width:42px;height:42px;border-radius:10px;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;z-index:100}
 .admin-lock-btn.unlocked{border-color:#e50914;box-shadow:0 0 12px rgba(229,9,20,.7)}
 .admin-panel{display:none;background:#101012;border:1px solid #e50914;box-shadow:0 0 25px rgba(229,9,20,.25);border-radius:14px;padding:20px;margin-bottom:25px;text-align:left}
 .admin-panel h3{margin-bottom:14px;color:#ff2a2a;font-size:16px;text-align:center;letter-spacing:1px}
@@ -23,7 +23,7 @@ body{background-color:#080808;background-image:radial-gradient(circle at 85% 12%
 .on-top-tag.bottom-right{text-align:right;margin-top:-2px;padding-right:6px}
 .main-brand-title{font-family:'Black Ops One','Rubik',sans-serif;font-size:40px;font-weight:900;font-style:italic;letter-spacing:3px;color:#e4e4e7;text-shadow:2px 3px 0 #000,0 0 20px rgba(255,255,255,.15);line-height:1.1}
 .tabs{display:flex;justify-content:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
-.tab-btn{width:54px;height:54px;border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;border:2px solid transparent;opacity:.78}
+.tab-btn{width:54px;height:54px;border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;border:2px solid transparent;opacity:.82}
 .tab-btn.active{opacity:1;border-color:#fff;box-shadow:0 0 16px rgba(255,255,255,.35)}
 .tab-btn[data-filter="all"]{background:#18181b;color:#fff;border-color:#3f3f46}
 .tab-btn[data-filter="all"].active{background:#e50914;border-color:#fff}
@@ -72,7 +72,7 @@ body{background-color:#080808;background-image:radial-gradient(circle at 85% 12%
 <div class="main-brand-title">AL-SALATEEN</div>
 <span class="on-top-tag bottom-right">ON TOP</span>
 </div>
-<div class="tabs" id="tabsBox">
+<div class="tabs">
 <button class="tab-btn active" data-filter="all" title="All">ALL</button>
 <button class="tab-btn" data-filter="tiktok" title="TikTok"></button>
 <button class="tab-btn" data-filter="instagram" title="Instagram"></button>
@@ -84,15 +84,190 @@ body{background-color:#080808;background-image:radial-gradient(circle at 85% 12%
 <div class="links-list" id="linksContainer"></div>
 </div>
 <script>
-const API_URL="https://googleapis.com";
-const BASE="https://googleapis.com";
-const ADMIN_PASS="zoro3bsbts2007absi";
-const SVGS={
-tiktok:'<svg viewBox="0 0 24 24"><path fill="#00f2fe" d="M18.5 5.8a4.8 4.8 0 0 1-3.7-4.2V1h-3.4v13.7a2.9 2.9 0 0 1-5.2 1.7 2.9 2.9 0 0 1 2.3-4.6c.3 0 .6 0 .9.1V8.5a6.8 6.8 0 0 0-1-.1 6.3 6.3 0 0 0-1.3 12.5 6.3 6.3 0 0 0 10.9-4.4v-7a8.2 8.2 0 0 0 4.8 1.5V7.6a4.8 4.8 0 0 1-1.3-.8z"/><path fill="#ff0050" d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 0 1-5.2 1.7 2.9 2.9 0 0 1 2.3-4.6c.3 0 .6 0 .9.1V9.4a6.8 6.8 0 0 0-1-.1A6.3 6.3 0 0 0 5 20.1a6.3 6.3 0 0 0 10.9-4.4v-7a8.2 8.2 0 0 0 4.8 1.5V6.8c-.4 0-.8 0-1.1-.1z"/><path fill="#fff" d="M19 6.2a4.8 4.8 0 0 1-3.7-4.2V1.5h-3.4v13.7a2.9 2.9 0 0 1-5.2 1.7 2.9 2.9 0 0 1 2.3-4.6c.3 0 .6 0 .9.1V9a6.8 6.8 0 0 0-1-.1A6.3 6.3 0 0 0 4.5 19.6a6.3 6.3 0 0 0 10.9-4.4v-7a8.2 8.2 0 0 0 4.8 1.5V6.3c-.4 0-.8 0-1.2-.1z"/></svg>',
-instagram:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8 0 3.2 0 3.6-.1 4.8-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8 0-3.2 0-3.6.1-4.8.1-3.2 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zm0-2.2C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>',
-kick:'<svg viewBox="0 0 24 24"><path fill="#53fc18" d="M3 2h6v7.5L15.5 2H22l-7.5 9.5L22 22h-6.5L9 14v8H3V2z"/></svg>',
-discord:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5.1.1 0 0 0-.1 0c-.2.4-.4.9-.6 1.3a18.3 18.3 0 0 0-5.5 0 12.6 12.6 0 0 0-.6-1.3.1.1 0 0 0-.1 0A19.7 19.7 0 0 0 3.7 4.4a.1.1 0 0 0 0 0C.5 9-.3 13.6.1 18.1a.1.1 0 0 0 0 .1 19.9 19.9 0 0 0 6 3 .1.1 0 0 0 .1 0c.5-.6.9-1.3 1.2-2a.1.1 0 0 0 0-.1 13.1 13.1 0 0 1-1.9-.9.1.1 0 0 1 0-.1l.4-.3a.1.1 0 0 1 .1 0c3.9 1.8 8.2 1.8 12.1 0a.1.1 0 0 1 .1 0l.4.3a.1.1 0 0 1 0 .1 12.3 12.3 0 0 1-1.9.9.1.1 0 0 0 0 .1c.4.7.8 1.4 1.2 2a.1.1 0 0 0 .1 0 19.8 19.8 0 0 0 6-3 .1.1 0 0 0 0-.1c.5-5.2-.8-9.7-3.5-13.7a.1.1 0 0 0-.1 0zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4 0-1.3 1-2.4 2.2-2.4 1.2 0 2.2 1.1 2.2 2.4 0 1.3-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4 0-1.3 1-2.4 2.2-2.4 1.2 0 2.2 1.1 2.2 2.4 0 1.3-.9 2.4-2.2 2.4z"/></svg>'
+const H = "firestore." + "googleapis.com";
+const BASE = "https://" + H + "/v1/";
+const API_URL = BASE + "projects/absi1links/databases/(default)/documents/accounts";
+const ADMIN_PASS = "zoro3bsbts2007absi";
+
+const SVGS = {
+  tiktok: '<svg viewBox="0 0 24 24"><path fill="#00f2fe" d="M18.5 5.8a4.8 4.8 0 0 1-3.7-4.2V1h-3.4v13.7a2.9 2.9 0 0 1-5.2 1.7 2.9 2.9 0 0 1 2.3-4.6c.3 0 .6 0 .9.1V8.5a6.8 6.8 0 0 0-1-.1 6.3 6.3 0 0 0-1.3 12.5 6.3 6.3 0 0 0 10.9-4.4v-7a8.2 8.2 0 0 0 4.8 1.5V7.6a4.8 4.8 0 0 1-1.3-.8z"/><path fill="#ff0050" d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 0 1-5.2 1.7 2.9 2.9 0 0 1 2.3-4.6c.3 0 .6 0 .9.1V9.4a6.8 6.8 0 0 0-1-.1A6.3 6.3 0 0 0 5 20.1a6.3 6.3 0 0 0 10.9-4.4v-7a8.2 8.2 0 0 0 4.8 1.5V6.8c-.4 0-.8 0-1.1-.1z"/><path fill="#fff" d="M19 6.2a4.8 4.8 0 0 1-3.7-4.2V1.5h-3.4v13.7a2.9 2.9 0 0 1-5.2 1.7 2.9 2.9 0 0 1 2.3-4.6c.3 0 .6 0 .9.1V9a6.8 6.8 0 0 0-1-.1A6.3 6.3 0 0 0 4.5 19.6a6.3 6.3 0 0 0 10.9-4.4v-7a8.2 8.2 0 0 0 4.8 1.5V6.3c-.4 0-.8 0-1.2-.1z"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8 0 3.2 0 3.6-.1 4.8-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8 0-3.2 0-3.6.1-4.8.1-3.2 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zm0-2.2C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>',
+  kick: '<svg viewBox="0 0 24 24"><path fill="#53fc18" d="M3 2h6v7.5L15.5 2H22l-7.5 9.5L22 22h-6.5L9 14v8H3V2z"/></svg>',
+  discord: '<svg viewBox="0 0 24 24"><path fill="#fff" d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5.1.1 0 0 0-.1 0c-.2.4-.4.9-.6 1.3a18.3 18.3 0 0 0-5.5 0 12.6 12.6 0 0 0-.6-1.3.1.1 0 0 0-.1 0A19.7 19.7 0 0 0 3.7 4.4a.1.1 0 0 0 0 0C.5 9-.3 13.6.1 18.1a.1.1 0 0 0 0 .1 19.9 19.9 0 0 0 6 3 .1.1 0 0 0 .1 0c.5-.6.9-1.3 1.2-2a.1.1 0 0 0 0-.1 13.1 13.1 0 0 1-1.9-.9.1.1 0 0 1 0-.1l.4-.3a.1.1 0 0 1 .1 0c3.9 1.8 8.2 1.8 12.1 0a.1.1 0 0 1 .1 0l.4.3a.1.1 0 0 1 0 .1 12.3 12.3 0 0 1-1.9.9.1.1 0 0 0 0 .1c.4.7.8 1.4 1.2 2a.1.1 0 0 0 .1 0 19.8 19.8 0 0 0 6-3 .1.1 0 0 0 0-.1c.5-5.2-.8-9.7-3.5-13.7a.1.1 0 0 0-.1 0zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4 0-1.3 1-2.4 2.2-2.4 1.2 0 2.2 1.1 2.2 2.4 0 1.3-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4 0-1.3 1-2.4 2.2-2.4 1.2 0 2.2 1.1 2.2 2.4 0 1.3-.9 2.4-2.2 2.4z"/></svg>'
 };
-document.querySelectorAll('.tab-btn').forEach(b=>{const f=b.dataset.filter;if(SVGS[f])b.innerHTML=SVGS[f]});
-let allAccounts=[],currentFilter='all',isAdmin=false;
-const container=document.getElementById('linksContainer'),searchInput=document.getElementById('searchInput'),countBadge=document.getElementById('countBadge'),lockBtn=document.getElementById('lockBtn'),adminPanel=document.getElementById('adminPanel'),addAccountBtn=document.getElementById('addAccountBtn');
+
+document.querySelectorAll('.tab-btn').forEach(b => {
+  const f = b.dataset.filter;
+  if (SVGS[f]) b.innerHTML = SVGS[f];
+});
+
+let allAccounts = [], currentFilter = 'all', isAdmin = false;
+const container = document.getElementById('linksContainer');
+const searchInput = document.getElementById('searchInput');
+const countBadge = document.getElementById('countBadge');
+const lockBtn = document.getElementById('lockBtn');
+const adminPanel = document.getElementById('adminPanel');
+const addAccountBtn = document.getElementById('addAccountBtn');
+
+lockBtn.onclick = () => {
+  if (isAdmin) {
+    isAdmin = false;
+    adminPanel.style.display = 'none';
+    lockBtn.textContent = '🔒';
+    lockBtn.classList.remove('unlocked');
+    renderAccounts();
+    return;
+  }
+  const p = prompt("Enter Admin Password:");
+  if (p === ADMIN_PASS) {
+    isAdmin = true;
+    adminPanel.style.display = 'block';
+    lockBtn.textContent = '🔓';
+    lockBtn.classList.add('unlocked');
+    renderAccounts();
+  } else if (p !== null) {
+    alert("Wrong Password!");
+  }
+};
+
+function makeFallback(n) {
+  const d = "ui-avatars." + "com/api/?name=";
+  return "https://" + d + encodeURIComponent(n) + "&background=e50914&color=fff&bold=true";
+}
+
+function getAutoAvatar(a) {
+  if (a.avatar && a.avatar.startsWith('http')) return a.avatar;
+  const u = a.handle.replace('@', '').trim();
+  const d = "unavatar." + "io/";
+  return u ? "https://" + d + a.platform + "/" + u : makeFallback(a.name);
+}
+
+async function loadAccounts() {
+  try {
+    const r = await fetch(API_URL);
+    const d = await r.json();
+    allAccounts = (d.documents || []).map(x => {
+      const f = x.fields || {};
+      return {
+        docName: x.name,
+        name: f.name ? f.name.stringValue : "",
+        handle: f.handle ? f.handle.stringValue : "",
+        platform: f.platform ? f.platform.stringValue : "tiktok",
+        url: f.url ? f.url.stringValue : "#",
+        avatar: f.avatar ? f.avatar.stringValue : "",
+        time: f.time ? Number(f.time.integerValue) : 0
+      };
+    }).sort((a, b) => b.time - a.time);
+    renderAccounts();
+  } catch (e) {
+    countBadge.textContent = "TOTAL ACCOUNTS: 0";
+  }
+}
+
+addAccountBtn.onclick = async () => {
+  const name = document.getElementById('accName').value.trim();
+  const handle = document.getElementById('accHandle').value.trim();
+  const platform = document.getElementById('accPlatform').value;
+  const avatar = document.getElementById('accAvatar').value.trim();
+  let url = document.getElementById('accUrl').value.trim();
+
+  if (!name || !url) return alert("Enter Name and Link!");
+  if (!url.startsWith('http')) url = 'https://' + url;
+
+  addAccountBtn.textContent = "ADDING...";
+  addAccountBtn.disabled = true;
+
+  try {
+    await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fields: {
+          name: { stringValue: name },
+          handle: { stringValue: handle },
+          platform: { stringValue: platform },
+          url: { stringValue: url },
+          avatar: { stringValue: avatar },
+          time: { integerValue: String(Date.now()) }
+        }
+      })
+    });
+    document.getElementById('accName').value = '';
+    document.getElementById('accHandle').value = '';
+    document.getElementById('accUrl').value = '';
+    document.getElementById('accAvatar').value = '';
+    await loadAccounts();
+  } catch (e) {
+    alert("Connection Error");
+  }
+  addAccountBtn.textContent = "ADD ACCOUNT";
+  addAccountBtn.disabled = false;
+};
+
+function renderAccounts() {
+  const s = searchInput.value.toLowerCase();
+  container.innerHTML = '';
+  const filtered = allAccounts.filter(a =>
+    (currentFilter === 'all' || a.platform === currentFilter) &&
+    (a.name.toLowerCase().includes(s) || a.handle.toLowerCase().includes(s))
+  );
+  countBadge.textContent = "TOTAL ACCOUNTS: " + filtered.length;
+
+  filtered.forEach(a => {
+    const w = document.createElement('div');
+    w.className = 'link-card-wrapper';
+    const c = document.createElement('a');
+    c.className = 'link-card';
+    c.href = a.url;
+    c.target = '_blank';
+
+    const av = getAutoAvatar(a);
+    const fb = makeFallback(a.name);
+    const svg = SVGS[a.platform] || SVGS.tiktok;
+
+    c.innerHTML =
+      '<div class="link-info">' +
+        '<div class="avatar-box">' +
+          '<img class="avatar-img" src="' + av + '" onerror="this.src=\'' + fb + '\'">' +
+          '<div class="mini-badge badge-' + a.platform + '">' + svg + '</div>' +
+        '</div>' +
+        '<div class="account-details">' +
+          '<div class="account-name">' + a.name + '</div>' +
+          '<div class="account-handle">' + a.handle + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="arrow-icon">↗</div>';
+
+    w.appendChild(c);
+
+    if (isAdmin) {
+      const del = document.createElement('button');
+      del.className = 'delete-btn';
+      del.style.display = 'flex';
+      del.textContent = '🗑️';
+      del.onclick = async () => {
+        if (confirm("Delete " + a.name + "?")) {
+          await fetch(BASE + a.docName, { method: "DELETE" });
+          await loadAccounts();
+        }
+      };
+      w.appendChild(del);
+    }
+    container.appendChild(w);
+  });
+}
+
+document.querySelectorAll('.tab-btn').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    currentFilter = b.dataset.filter;
+    renderAccounts();
+  };
+});
+
+searchInput.oninput = renderAccounts;
+loadAccounts();
+</script>
+</body>
+</html>
