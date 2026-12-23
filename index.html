@@ -21,19 +21,20 @@
             position: absolute;
             top: 20px;
             left: 20px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.25);
             color: #ffffff;
-            width: 42px;
-            height: 42px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             cursor: pointer;
             font-size: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
+            z-index: 100;
         }
-        .admin-lock-btn.unlocked { border-color: #00f2fe; background: rgba(0, 242, 254, 0.15); }
+        .admin-lock-btn.unlocked { border-color: #00f2fe; background: rgba(0, 242, 254, 0.2); }
         .admin-panel {
             display: none;
             background: rgba(255, 255, 255, 0.08);
@@ -150,31 +151,18 @@
             <input type="text" id="searchInput" placeholder="🔍 ابحث عن اسم أو يوزر الحساب...">
         </div>
 
-        <div class="count-badge" id="countBadge">جاري الاتصال بقاعدة البيانات...</div>
+        <div class="count-badge" id="countBadge">جاري تحميل الحسابات...</div>
         <div class="links-list" id="linksContainer"></div>
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://gstatic.com";
-        import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://gstatic.com";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyDLe4HSm2uczDPF1EwHwuaMD20a_B-Xz80",
-            authDomain: "https://firebaseapp.com",
-            projectId: "absi1links",
-            storageBucket: "absi1links.firebasestorage.app",
-            messagingSenderId: "963506138865",
-            appId: "1:963506138865:web:dbdde397fbd1925707c350"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const accountsCol = collection(db, "accounts");
+    <script>
+        const PROJECT_ID = "absi1links";
+        const API_URL = `https://googleapis.com{PROJECT_ID}/databases/(default)/documents/accounts`;
+        const ADMIN_PASS = "zoro3bsbts2007absi";
 
         let allAccounts = [];
         let currentFilter = 'all';
         let isAdmin = false;
-        const ADMIN_PASS = "zoro3bsbts2007absi";
 
         const container = document.getElementById('linksContainer');
         const searchInput = document.getElementById('searchInput');
@@ -205,6 +193,31 @@
             }
         });
 
+        async function loadAccounts() {
+            try {
+                const res = await fetch(API_URL);
+                const data = await res.json();
+                if (data.error) {
+                    countBadge.textContent = "تنبيه: يرجى تفعيل Firestore Database في وضع الاختبار (Test Mode) من حساب Firebase.";
+                    return;
+                }
+                allAccounts = (data.documents || []).map(doc => {
+                    const f = doc.fields || {};
+                    return {
+                        docName: doc.name,
+                        name: f.name ? f.name.stringValue : "",
+                        handle: f.handle ? f.handle.stringValue : "",
+                        platform: f.platform ? f.platform.stringValue : "tiktok",
+                        url: f.url ? f.url.stringValue : "#",
+                        time: f.time ? Number(f.time.integerValue) : 0
+                    };
+                }).sort((a, b) => b.time - a.time);
+                renderAccounts();
+            } catch (e) {
+                countBadge.textContent = "عدد الحسابات المعروضة: 0";
+            }
+        }
+
         addAccountBtn.addEventListener('click', async () => {
             const name = document.getElementById('accName').value.trim();
             const handle = document.getElementById('accHandle').value.trim();
@@ -214,13 +227,3 @@
             if (!name || !url) { alert("يرجى كتابة اسم الحساب والرابط!"); return; }
             if (!url.startsWith('http')) { url = 'https://' + url; }
 
-            addAccountBtn.textContent = "جاري الإضافة...";
-            addAccountBtn.disabled = true;
-
-            try {
-                await addDoc(accountsCol, {
-                    name: name, handle: handle || "", platform: platform, url: url, createdAt: serverTimestamp()
-                });
-                document.getElementById('accName').value = '';
-                document.getElementById('accHandle').value = '';
-                document.getElementById('accUrl').value = '';
