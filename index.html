@@ -4,10 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AL-SALATEEN</title>
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Rubik', system-ui, sans-serif; }
         body {
-            background: radial-gradient(circle at top, #1f0508 0%, #09090b 65%, #000000 100%);
+            background-color: #080808;
+            background-image: 
+                radial-gradient(circle at 85% 12%, rgba(220, 20, 20, 0.22) 0%, transparent 28%),
+                radial-gradient(circle at 12% 75%, rgba(200, 15, 15, 0.16) 0%, transparent 32%),
+                repeating-linear-gradient(125deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 14px);
             color: #ffffff;
             min-height: 100vh;
             display: flex;
@@ -19,14 +24,14 @@
         .container { width: 100%; max-width: 620px; text-align: center; }
         .admin-lock-btn {
             position: absolute;
-            top: 20px;
-            right: 20px;
-            background: #141418;
-            border: 1px solid #333;
+            top: 18px;
+            right: 18px;
+            background: #121214;
+            border: 1px solid #2c2c32;
             color: #ffffff;
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
             cursor: pointer;
             font-size: 16px;
             display: flex;
@@ -34,25 +39,25 @@
             justify-content: center;
             z-index: 100;
         }
-        .admin-lock-btn.unlocked { border-color: #e50914; box-shadow: 0 0 12px rgba(229, 9, 20, 0.6); }
+        .admin-lock-btn.unlocked { border-color: #e50914; box-shadow: 0 0 12px rgba(229, 9, 20, 0.7); }
         .admin-panel {
             display: none;
-            background: #111115;
+            background: #101012;
             border: 1px solid #e50914;
             box-shadow: 0 0 25px rgba(229, 9, 20, 0.25);
-            border-radius: 16px;
+            border-radius: 14px;
             padding: 20px;
             margin-bottom: 25px;
             text-align: left;
         }
-        .admin-panel h3 { margin-bottom: 15px; color: #ffffff; font-size: 17px; text-align: center; letter-spacing: 1px; }
-        .form-group { margin-bottom: 12px; }
+        .admin-panel h3 { margin-bottom: 14px; color: #ff2a2a; font-size: 16px; text-align: center; letter-spacing: 1px; }
+        .form-group { margin-bottom: 11px; }
         .form-group input, .form-group select {
             width: 100%;
             padding: 12px;
-            border-radius: 10px;
-            border: 1px solid #2a2a32;
-            background: #09090c;
+            border-radius: 8px;
+            border: 1px solid #26262c;
+            background: #070709;
             color: #ffffff;
             font-size: 14px;
             outline: none;
@@ -61,123 +66,139 @@
         .add-btn {
             width: 100%;
             padding: 13px;
-            border-radius: 10px;
+            border-radius: 8px;
             border: none;
             background: #e50914;
             color: #ffffff;
-            font-weight: 700;
+            font-weight: 900;
             font-size: 15px;
             cursor: pointer;
-            letter-spacing: 0.5px;
+            letter-spacing: 1px;
         }
-        .profile-header { margin-bottom: 28px; margin-top: 10px; }
-        .profile-header h1 {
-            font-size: 34px;
+        /* تصميم العنوان مثل بنر ABSI ON TOP */
+        .banner-title-box {
+            margin: 10px auto 28px auto;
+            display: inline-block;
+            position: relative;
+            padding: 10px 20px;
+        }
+        .on-top-tag {
+            color: #ff1e1e;
+            font-size: 13px;
             font-weight: 900;
+            font-style: italic;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 30, 30, 0.7);
+            display: block;
+        }
+        .on-top-tag.top-left { text-align: left; margin-bottom: -4px; padding-left: 6px; }
+        .on-top-tag.bottom-right { text-align: right; margin-top: -2px; padding-right: 6px; }
+        .main-brand-title {
+            font-family: 'Black Ops One', 'Rubik', sans-serif;
+            font-size: 40px;
+            font-weight: 900;
+            font-style: italic;
             letter-spacing: 3px;
-            color: #ffffff;
-            text-shadow: 0 0 18px rgba(229, 9, 20, 0.85);
-            margin-bottom: 6px;
+            color: #e4e4e7;
+            text-shadow: 2px 3px 0px #000000, 0 0 20px rgba(255, 255, 255, 0.15);
+            line-height: 1.1;
         }
-        .profile-header .red-line {
-            width: 80px;
-            height: 3px;
-            background: #e50914;
-            margin: 0 auto;
-            border-radius: 2px;
-            box-shadow: 0 0 10px #e50914;
-        }
-        .tabs { display: flex; justify-content: center; gap: 14px; margin-bottom: 24px; flex-wrap: wrap; }
+        /* أزرار المنصات بألوان التطبيقات الأصلية */
+        .tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
         .tab-btn {
-            background: #121216;
-            border: 1px solid #27272f;
-            color: #ffffff;
-            width: 56px;
-            height: 56px;
-            border-radius: 16px;
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 800;
+            font-weight: 900;
             font-size: 14px;
+            border: 2px solid transparent;
+            opacity: 0.78;
         }
-        .tab-btn svg { width: 26px; height: 26px; fill: #ffffff; }
         .tab-btn.active {
-            background: #e50914;
+            opacity: 1;
             border-color: #ffffff;
-            box-shadow: 0 0 18px rgba(229, 9, 20, 0.75);
+            box-shadow: 0 0 16px rgba(255, 255, 255, 0.35);
         }
-        .search-box { margin-bottom: 18px; }
+        .tab-btn[data-filter="all"] { background: #18181b; color: #ffffff; border-color: #3f3f46; }
+        .tab-btn[data-filter="all"].active { background: #e50914; border-color: #ffffff; }
+        .tab-btn[data-filter="tiktok"] { background: #000000; border-color: #27272a; }
+        .tab-btn[data-filter="instagram"] { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+        .tab-btn[data-filter="kick"] { background: #0b0e0f; border-color: #1f2922; }
+        .tab-btn[data-filter="discord"] { background: #5865F2; }
+        .tab-btn svg { width: 28px; height: 28px; }
+
+        .search-box { margin-bottom: 16px; }
         .search-box input {
             width: 100%;
-            padding: 14px 18px;
-            border-radius: 14px;
-            border: 1px solid #27272f;
-            background: #111115;
+            padding: 13px 18px;
+            border-radius: 12px;
+            border: 1px solid #27272a;
+            background: #101012;
             color: #ffffff;
             font-size: 14px;
             outline: none;
         }
         .search-box input:focus { border-color: #e50914; }
-        .count-badge { margin-bottom: 16px; font-size: 12px; color: #9ca3af; letter-spacing: 1px; text-transform: uppercase; }
-        .links-list { display: flex; flex-direction: column; gap: 12px; }
+        .count-badge { margin-bottom: 16px; font-size: 12px; color: #71717a; letter-spacing: 1.5px; font-weight: 700; }
+        .links-list { display: flex; flex-direction: column; gap: 11px; }
         .link-card-wrapper { display: flex; align-items: center; gap: 10px; }
         .link-card {
             flex: 1;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: #111115;
-            border: 1px solid #25252d;
+            background: #111113;
+            border: 1px solid #222226;
             border-left: 4px solid #e50914;
-            padding: 12px 18px;
-            border-radius: 14px;
+            padding: 11px 16px;
+            border-radius: 12px;
             text-decoration: none;
             color: #ffffff;
         }
         .link-info { display: flex; align-items: center; gap: 14px; }
-        .avatar-box {
-            position: relative;
-            width: 48px;
-            height: 48px;
-            flex-shrink: 0;
-        }
+        .avatar-box { position: relative; width: 48px; height: 48px; flex-shrink: 0; }
         .avatar-img {
             width: 48px;
             height: 48px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid #e50914;
-            background: #1a1a20;
+            border: 2px solid #27272a;
+            background: #18181b;
         }
         .mini-badge {
             position: absolute;
             bottom: -2px;
             right: -2px;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: #000000;
-            border: 1px solid #e50914;
+            width: 21px;
+            height: 21px;
+            border-radius: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
+            border: 1px solid #000000;
         }
-        .mini-badge svg { width: 11px; height: 11px; fill: #ffffff; }
+        .mini-badge svg { width: 13px; height: 13px; }
+        .badge-tiktok { background: #000000; }
+        .badge-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+        .badge-kick { background: #0b0e0f; }
+        .badge-discord { background: #5865F2; }
         .account-details { text-align: left; }
-        .account-name { font-size: 16px; font-weight: 700; color: #ffffff; }
+        .account-name { font-size: 16px; font-weight: 700; color: #f4f4f5; }
         .account-handle { font-size: 13px; color: #a1a1aa; }
-        .arrow-icon { color: #e50914; font-weight: bold; font-size: 18px; }
+        .arrow-icon { color: #e50914; font-weight: 900; font-size: 18px; }
         .delete-btn {
             background: #e50914;
             color: #ffffff;
             border: none;
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
             cursor: pointer;
-            font-size: 16px;
+            font-size: 15px;
             display: none;
             align-items: center;
             justify-content: center;
@@ -200,28 +221,23 @@
                 </select>
             </div>
             <div class="form-group"><input type="url" id="accUrl" placeholder="Account Link (https://...)"></div>
-            <div class="form-group"><input type="url" id="accAvatar" placeholder="Profile Image Link (Optional - Auto-fetches if empty)"></div>
+            <div class="form-group"><input type="url" id="accAvatar" placeholder="Profile Image URL (Optional)"></div>
             <button class="add-btn" id="addAccountBtn">ADD ACCOUNT</button>
         </div>
-        <div class="profile-header">
-            <h1>AL-SALATEEN</h1>
-            <div class="red-line"></div>
+
+        <div class="banner-title-box">
+            <span class="on-top-tag top-left">ON TOP</span>
+            <div class="main-brand-title">AL-SALATEEN</div>
+            <span class="on-top-tag bottom-right">ON TOP</span>
         </div>
+
         <div class="tabs">
             <button class="tab-btn active" data-filter="all" title="All">ALL</button>
-            <button class="tab-btn" data-filter="tiktok" title="TikTok">
-                <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-            </button>
-            <button class="tab-btn" data-filter="instagram" title="Instagram">
-                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            </button>
-            <button class="tab-btn" data-filter="kick" title="Kick">
-                <svg viewBox="0 0 24 24"><path d="M3 2h6v7.5L15.5 2H22l-7.5 9.5L22 22h-6.5L9 14v8H3V2z"/></svg>
-            </button>
                         <button class="tab-btn" data-filter="discord" title="Discord">
-                <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                <svg viewBox="0 0 24 24"><path fill="#ffffff" d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5.1.1 0 0 0-.1 0c-.2.4-.4.9-.6 1.3a18.3 18.3 0 0 0-5.5 0 12.6 12.6 0 0 0-.6-1.3.1.1 0 0 0-.1 0A19.7 19.7 0 0 0 3.7 4.4a.1.1 0 0 0 0 0C.5 9-.3 13.6.1 18.1a.1.1 0 0 0 0 .1 19.9 19.9 0 0 0 6 3 .1.1 0 0 0 .1 0c.5-.6.9-1.3 1.2-2a.1.1 0 0 0 0-.1 13.1 13.1 0 0 1-1.9-.9.1.1 0 0 1 0-.1l.4-.3a.1.1 0 0 1 .1 0c3.9 1.8 8.2 1.8 12.1 0a.1.1 0 0 1 .1 0l.4.3a.1.1 0 0 1 0 .1 12.3 12.3 0 0 1-1.9.9.1.1 0 0 0 0 .1c.4.7.8 1.4 1.2 2a.1.1 0 0 0 .1 0 19.8 19.8 0 0 0 6-3 .1.1 0 0 0 0-.1c.5-5.2-.8-9.7-3.5-13.7a.1.1 0 0 0-.1 0zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4 0-1.3 1-2.4 2.2-2.4 1.2 0 2.2 1.1 2.2 2.4 0 1.3-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4 0-1.3 1-2.4 2.2-2.4 1.2 0 2.2 1.1 2.2 2.4 0 1.3-.9 2.4-2.2 2.4z"/></svg>
             </button>
         </div>
+
         <div class="search-box">
             <input type="text" id="searchInput" placeholder="Search account or username...">
         </div>
@@ -236,10 +252,10 @@
         const ADMIN_PASS = "zoro3bsbts2007absi";
 
         const SVGS = {
-            tiktok: '<svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>',
-            instagram: '<svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>',
-            kick: '<svg viewBox="0 0 24 24"><path d="M3 2h6v7.5L15.5 2H22l-7.5 9.5L22 22h-6.5L9 14v8H3V2z"/></svg>',
-            discord: '<svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>'
+            tiktok: '<svg viewBox="0 0 24 24"><path fill="#00f2fe" d="M18.5 5.8a4.8 4.8 0 0 1-3.7-4.2V1h-3.4v13.7a2.9 2.9 0 0 1-5.2 1.7 2.9 2.9 0 0 1 2.3-4.6c.3 0 .6 0 .9.1V8.5a6.8 6.8 0 0 0-1-.1 6.3 6.3 0 0 0-1.3 12.5 6.3 6.3 0 0 0 10.9-4.4v-7a8.2 8.2 0 0 0 4.8 1.5V7.6a4.8 4.8 0 0 1-1.3-.8z"/><path fill="#ffffff" d="M19 6.2a4.8 4.8 0 0 1-3.7-4.2V1.5h-3.4v13.7a2.9 2.9 0 0 1-5.2 1.7 2.9 2.9 0 0 1 2.3-4.6c.3 0 .6 0 .9.1V9a6.8 6.8 0 0 0-1-.1A6.3 6.3 0 0 0 4.5 19.6a6.3 6.3 0 0 0 10.9-4.4v-7a8.2 8.2 0 0 0 4.8 1.5V6.3c-.4 0-.8 0-1.2-.1z"/></svg>',
+            instagram: '<svg viewBox="0 0 24 24"><path fill="#ffffff" d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8 0 3.2 0 3.6-.1 4.8-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8 0-3.2 0-3.6.1-4.8.1-3.2 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zm0-2.2C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>',
+            kick: '<svg viewBox="0 0 24 24"><path fill="#53fc18" d="M3 2h6v7.5L15.5 2H22l-7.5 9.5L22 22h-6.5L9 14v8H3V2z"/></svg>',
+            discord: '<svg viewBox="0 0 24 24"><path fill="#ffffff" d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5.1.1 0 0 0-.1 0c-.2.4-.4.9-.6 1.3a18.3 18.3 0 0 0-5.5 0 12.6 12.6 0 0 0-.6-1.3.1.1 0 0 0-.1 0A19.7 19.7 0 0 0 3.7 4.4a.1.1 0 0 0 0 0C.5 9-.3 13.6.1 18.1a.1.1 0 0 0 0 .1 19.9 19.9 0 0 0 6 3 .1.1 0 0 0 .1 0c.5-.6.9-1.3 1.2-2a.1.1 0 0 0 0-.1 13.1 13.1 0 0 1-1.9-.9.1.1 0 0 1 0-.1l.4-.3a.1.1 0 0 1 .1 0c3.9 1.8 8.2 1.8 12.1 0a.1.1 0 0 1 .1 0l.4.3a.1.1 0 0 1 0 .1 12.3 12.3 0 0 1-1.9.9.1.1 0 0 0 0 .1c.4.7.8 1.4 1.2 2a.1.1 0 0 0 .1 0 19.8 19.8 0 0 0 6-3 .1.1 0 0 0 0-.1c.5-5.2-.8-9.7-3.5-13.7a.1.1 0 0 0-.1 0zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4 0-1.3 1-2.4 2.2-2.4 1.2 0 2.2 1.1 2.2 2.4 0 1.3-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4 0-1.3 1-2.4 2.2-2.4 1.2 0 2.2 1.1 2.2 2.4 0 1.3-.9 2.4-2.2 2.4z"/></svg>'
         };
 
         let allAccounts = [];
@@ -275,13 +291,19 @@
             }
         });
 
+        function makeFallback(name) {
+            const u = "ui-avatars." + "com/api/?name=" + encodeURIComponent(name) + "&background=e50914&color=fff&bold=true";
+            return "https://" + u;
+        }
+
         function getAutoAvatar(acc) {
             if (acc.avatar && acc.avatar.startsWith('http')) return acc.avatar;
             const cleanUser = acc.handle.replace('@', '').trim();
             if (cleanUser) {
-                return "https://" + "unavatar.io/" + acc.platform + "/" + cleanUser;
+                const u = "unavatar." + "io/" + acc.platform + "/" + cleanUser;
+                return "https://" + u;
             }
-            return "https://" + "https://ui-avatars.com" + encodeURIComponent(acc.name) + "&background=e50914&color=fff&bold=true";
+            return makeFallback(acc.name);
         }
 
         async function loadAccounts() {
@@ -364,3 +386,18 @@
                 wrapper.className = 'link-card-wrapper';
 
                 const card = document.createElement('a');
+                card.className = 'link-card';
+                card.href = acc.url;
+                card.target = '_blank';
+
+                const avatarUrl = getAutoAvatar(acc);
+                const fallbackUrl = makeFallback(acc.name);
+                const badgeSvg = SVGS[acc.platform] || SVGS.tiktok;
+                const badgeClass = 'badge-' + acc.platform;
+
+                card.innerHTML = '<div class="link-info">' +
+                    '<div class="avatar-box">' +
+                        '<img class="avatar-img" src="' + avatarUrl + '" onerror="this.src=\'' + fallbackUrl + '\'">' +
+                        '<div class="mini-badge ' + badgeClass + '">' + badgeSvg + '</div>' +
+                    '</div>' +
+                    '<div class="account-details">' +
