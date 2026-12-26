@@ -12,7 +12,7 @@
       --card-bg: #111312;
       --dropdown-bg: #0c0e0d;
       --green-light: #2eff7b;
-      --green-glow: rgba(46, 255, 123, 0.25);
+      --green-glow: rgba(46, 255, 123, 0.28);
       --white: #ffffff;
       --gray: #8e9691;
     }
@@ -26,7 +26,6 @@
 
     body {
       background-color: var(--bg-color);
-      /* خلفية سوداء مع خطوط رصاصية مائلة وتوهج أخضر خفيف */
       background-image: 
         repeating-linear-gradient(
           -45deg,
@@ -46,7 +45,6 @@
       position: relative;
     }
 
-    /* زر القفل في الزاوية العلوية اليمنى */
     .admin-lock-btn {
       position: fixed;
       top: 18px;
@@ -80,11 +78,10 @@
       margin-top: 15px;
     }
 
-    /* تصميم شعار AL-SALATEEN مع ON TOP */
     .banner-wrapper {
       display: inline-block;
       position: relative;
-      padding: 16px 12px;
+      padding: 18px 14px;
       margin-bottom: 28px;
       user-select: none;
     }
@@ -108,7 +105,6 @@
       right: 14px;
     }
 
-    /* اسم السلاطين بحافة سوداء بارزة وتأثير موجة ضوئية */
     .main-title {
       font-size: clamp(2.3rem, 7vw, 3.6rem);
       font-weight: 900;
@@ -117,7 +113,6 @@
       text-transform: uppercase;
       position: relative;
       display: inline-block;
-      /* تدرج الموجة الضوئية */
       background: linear-gradient(
         110deg,
         #ffffff 20%,
@@ -130,10 +125,9 @@
       color: transparent;
       -webkit-background-clip: text;
       background-clip: text;
-      /* حافة سوداء بارزة تجعل النص يبدو مرفوعاً */
-      -webkit-text-stroke: 1.8px #000000;
-      filter: drop-shadow(0 5px 0 #000000) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.9));
-      animation: waveShine 3.2s linear infinite;
+      -webkit-text-stroke: 2px #000000;
+      filter: drop-shadow(0 5px 0 #000000) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.95));
+      animation: waveShine 3s linear infinite;
     }
 
     @keyframes waveShine {
@@ -141,11 +135,9 @@
       100% { background-position: -200% center; }
     }
 
-    /* مربع البحث */
     .search-box {
       width: 100%;
       margin-bottom: 14px;
-      position: relative;
     }
 
     .search-box input {
@@ -174,7 +166,6 @@
       text-transform: uppercase;
     }
 
-    /* زر إضافة عضو يظهر عند فتح قفل الأدمن */
     .admin-toolbar {
       display: none;
       justify-content: center;
@@ -205,7 +196,6 @@
       transform: translateY(-2px);
     }
 
-    /* قائمة البطاقات */
     .accounts-list {
       display: flex;
       flex-direction: column;
@@ -302,7 +292,6 @@
       border-color: #ff4757;
     }
 
-    /* الشريط المنسدل للحسابات */
     .dropdown-drawer {
       max-height: 0;
       overflow: hidden;
@@ -312,7 +301,7 @@
     }
 
     .account-card.active .dropdown-drawer {
-      max-height: 450px;
+      max-height: 500px;
       padding: 14px 18px 18px;
       border-top: 1px solid #1f2421;
     }
@@ -357,7 +346,6 @@
       text-align: center;
     }
 
-    /* نافذة الأدمن */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -443,3 +431,20 @@
       font-size: 0.95rem;
       cursor: pointer;
       margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="lockBtn" class="admin-lock-btn" onclick="toggleAdminMode()" title="Admin Settings">
+    <i class="fas fa-lock"></i>
+  </button>
+
+  <div class="container">
+    <div class="banner-wrapper">
+      <span class="on-top-badge on-top-left">ON TOP</span>
+      <h1 class="main-title">AL-SALATEEN</h1>
+      <span class="on-top-badge on-top-right">ON TOP</span>
+    </div>
+
+    <div class="search-box">
