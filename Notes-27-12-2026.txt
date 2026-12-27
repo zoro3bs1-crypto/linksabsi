@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AL-SALATEEN</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<link rel="stylesheet" href="https://cloudflare.com">
+<style>
+  :root { --bg: #080908; --card: #111312; --green: #2eff7b; --glow: rgba(46,255,123,0.28); --gray: #8e9691; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', 'Cairo', sans-serif; }
+  body {
+    background-color: var(--bg);
+    background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 2px, transparent 2px, transparent 8px), radial-gradient(circle at 85% 15%, rgba(46,255,123,0.14) 0%, transparent 35%);
+    color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 40px 16px;
+  }
+  .lock-btn { position: fixed; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 12px; background: #141715; border: 1px solid #2a302c; color: var(--green); font-size: 1.1rem; cursor: pointer; z-index: 100; }
+  .lock-btn.unlocked { border-color: var(--green); box-shadow: 0 0 15px var(--glow); }
+  .container { width: 100%; max-width: 600px; text-align: center; margin-top: 15px; }
+  .banner { display: inline-block; position: relative; padding: 18px 14px; margin-bottom: 25px; }
+  .badge { font-size: 0.78rem; font-weight: 900; letter-spacing: 2px; color: var(--green); text-shadow: 0 2px 6px #000; position: absolute; }
+  .b-top { top: 0; left: 14px; } .b-bot { bottom: 0; right: 14px; }
+  .title {
+    font-size: clamp(2.3rem, 7vw, 3.6rem); font-weight: 900; font-style: italic; letter-spacing: 2px;
+    background: linear-gradient(110deg, #fff 20%, #2eff7b 40%, #fff 50%, #2eff7b 60%, #fff 80%);
+    background-size: 240% auto; color: transparent; -webkit-background-clip: text; background-clip: text;
+    -webkit-text-stroke: 2px #000; filter: drop-shadow(0 5px 0 #000); animation: wave 3s linear infinite;
+  }
+  @keyframes wave { 0% { background-position: 200% center; } 100% { background-position: -200% center; } }
+  .search { width: 100%; padding: 13px 18px; border-radius: 12px; background: var(--card); border: 1px solid #242926; color: #fff; margin-bottom: 12px; outline: none; }
+  .search:focus { border-color: var(--green); }
+  .count { font-size: 0.8rem; font-weight: 700; color: var(--gray); margin-bottom: 18px; }
+  .add-btn { display: none; margin: 0 auto 18px; background: var(--green); color: #000; border: none; padding: 11px 22px; border-radius: 10px; font-weight: 900; cursor: pointer; }
+  .add-btn.show { display: inline-flex; align-items: center; gap: 8px; }
+  .list { display: flex; flex-direction: column; gap: 14px; text-align: left; }
+  .card { background: var(--card); border: 1px solid #222624; border-radius: 14px; overflow: hidden; transition: 0.3s; }
+  .card:hover, .card.open { border-color: var(--green); }
+  .card-head { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+  .meta { display: flex; align-items: center; gap: 14px; }
+  .avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--green); }
+  .sub { font-size: 0.8rem; color: var(--gray); }
+  .actions { display: flex; align-items: center; gap: 8px; }
+  .act-btn { background: #1b201d; border: 1px solid #2c332f; color: #fff; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; }
+  .drawer { max-height: 0; overflow: hidden; background: #0c0e0d; transition: 0.35s; padding: 0 18px; }
+  .card.open .drawer { max-height: 500px; padding: 14px 18px 18px; border-top: 1px solid #1f2421; }
+  .s-btn { display: flex; align-items: center; justify-content: space-between; padding: 11px 15px; background: #151917; border: 1px solid #242b27; border-radius: 10px; color: #fff; text-decoration: none; font-weight: 700; margin-bottom: 8px; transition: 0.2s; }
+  .s-btn:hover { background: var(--green); color: #000; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; padding: 16px; z-index: 999; }
+  .modal.open { display: flex; }
+  .m-box { background: var(--card); border: 1px solid var(--green); border-radius: 16px; width: 100%; max-width: 420px; max-height: 90vh; overflow-y: auto; padding: 22px; text-align: left; }
+  .m-box input { width: 100%; padding: 10px; border-radius: 8px; background: #090b0a; border: 1px solid #262e29; color: #fff; margin: 4px 0 10px; outline: none; }
+  .save-btn { width: 100%; padding: 12px; border-radius: 10px; border: none; background: var(--green); color: #000; font-weight: 900; cursor: pointer; }
+</style>
+</head>
+<body>
+  <button id="lockBtn" class="lock-btn" onclick="toggleAdmin()"><i class="fas fa-lock"></i></button>
+  <div class="container">
+    <div class="banner">
+      <span class="badge b-top">ON TOP</span>
+      <h1 class="title">AL-SALATEEN</h1>
+      <span class="badge b-bot">ON TOP</span>
+    </div>
+    <input type="text" id="search" class="search" placeholder="Search account or username..." oninput="render()">
+    <div id="count" class="count">TOTAL ACCOUNTS: 0</div>
+    <button id="addBtn" class="add-btn" onclick="openModal()"><i class="fas fa-plus"></i> Add New Member</button>
+    <div id="list" class="list"></div>
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="m-box">
+      <h3 id="mTitle" style="color:var(--green);margin-bottom:12px;">Add Member</h3>
+      <input type="hidden" id="editIdx" value="-1">
+      <label>Name *</label><input type="text" id="fName" placeholder="zoro">
+      <label>Username</label><input type="text" id="fSub" placeholder="zoro3bs">
+      <label>Avatar URL</label><input type="url" id="fImg" placeholder="https://...">
+      <label>TikTok URL</label><input type="url" id="fTik" placeholder="https://tiktok.com@...">
+      <label>Instagram URL</label><input type="url" id="fIns" placeholder="https://instagram.com...">
+      <label>Twitter (X) URL</label><input type="url" id="fTwi" placeholder="https://x.com...">
+      <label>Kick URL</label><input type="url" id="fKic" placeholder="https://kick.com...">
+      <label>Discord URL</label><input type="url" id="fDis" placeholder="https://discord.gg...">
+      <label>YouTube URL</label><input type="url" id="fYou" placeholder="https://youtube.com@...">
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button class="save-btn" onclick="save()">Save</button>
+        <button class="save-btn" style="background:#333;color:#fff;" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const PIN = "1234";
+  let admin = false;
+  const DEF_IMG = "https://ui-avatars.com";
+  let data = JSON.parse(localStorage.getItem("salateen_ok")) || [
+    { name: "عجرمي || AGRAME", sub: "amx_llo", img: "", tik: "https://tiktok.com", ins: "https://instagram.com", twi: "", kic: "https://kick.com", dis: "https://discord.com", you: "" },
+    { name: "zoro", sub: "zoro3bs", img: "", tik: "https://tiktok.com", ins: "https://instagram.com", twi: "https://x.com", kic: "", dis: "https://discord.com", you: "" }
+  ];
+
+  function render() {
+    const q = document.getElementById("search").value.toLowerCase();
+    const list = document.getElementById("list");
+    list.innerHTML = "";
+    const filtered = data.map((x, i) => ({...x, i})).filter(x => x.name.toLowerCase().includes(q) || (x.sub && x.sub.toLowerCase().includes(q)));
+    document.getElementById("count").innerText = "TOTAL ACCOUNTS: " + filtered.length;
+
+    filtered.forEach(u => {
+      const pic = u.img || (DEF_IMG + encodeURIComponent(u.name));
+      const apps = [
+        {k:"tik", n:"TikTok", ic:"fab fa-tiktok"}, {k:"ins", n:"Instagram", ic:"fab fa-instagram"},
+        {k:"twi", n:"Twitter (X)", ic:"fab fa-x-twitter"}, {k:"kic", n:"Kick", ic:"fas fa-k"},
+        {k:"dis", n:"Discord", ic:"fab fa-discord"}, {k:"you", n:"YouTube", ic:"fab fa-youtube"}
+      ];
+      let links = apps.filter(a => u[a.k]).map(a => '<a href="' + u[a.k] + '" target="_blank" class="s-btn"><span><i class="' + a.ic + '" style="width:24px;"></i>' + a.n + '</span><i class="fas fa-arrow-up-right-from-square"></i></a>').join("");
+      let btns = admin ? '<button class="act-btn" onclick="edit(event,' + u.i + ')"><i class="fas fa-pen"></i></button><button class="act-btn" onclick="del(event,' + u.i + ')"><i class="fas fa-trash"></i></button>' : "";
+      list.innerHTML += '<div class="card"><div class="card-head" onclick="this.parentElement.classList.toggle(\'open\')"><div class="meta"><img src="' + pic + '" class="avatar"><div><b>' + u.name + '</b><div class="sub">' + (u.sub||"") + '</div></div></div><div class="actions">' + btns + '<i class="fas fa-chevron-down" style="color:var(--green);"></i></div></div><div class="drawer">' + (links || '<div style="color:#777;text-align:center;">No links</div>') + '</div></div>';
+    });
+  }
+
+  function toggleAdmin() {
+    if (!admin) {
+      if (prompt("Enter PIN:") === PIN) { admin = true; document.getElementById("lockBtn").classList.add("unlocked"); document.getElementById("lockBtn").innerHTML = '<i class="fas fa-unlock"></i>'; document.getElementById("addBtn").classList.add("show"); render(); }
+      else alert("Wrong PIN!");
+    } else {
+      admin = false; document.getElementById("lockBtn").classList.remove("unlocked"); document.getElementById("lockBtn").innerHTML = '<i class="fas fa-lock"></i>'; document.getElementById("addBtn").classList.remove("show"); render();
+    }
+  }
+
+  function openModal() {
+    document.getElementById("mTitle").innerText = "Add Member";
+    document.getElementById("editIdx").value = "-1";
