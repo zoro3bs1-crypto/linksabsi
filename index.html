@@ -1,6 +1,99 @@
 <!DOCTYPE html>
-<html>
-<body style="background:#080908; color:#2eff7b; text-align:center; padding-top:100px; font-family:Arial;">
-  <h1>AL-SALATEEN - WORKING!</h1>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>السلاطين</title>
+<style>
+  body {
+    background-color: #0d3815;
+    color: #fff;
+    font-family: sans-serif;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+  }
+  .wave-text {
+    font-size: 3rem;
+    font-weight: bold;
+    background: linear-gradient(90deg, #fff, #a3e635, #fff);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: wave 3s infinite linear;
+  }
+  @keyframes wave {
+    to { background-position: 200% center; }
+  }
+  #search {
+    padding: 10px;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 20px;
+    border: none;
+    margin: 20px 0;
+  }
+  .profile-card {
+    background: #14532d;
+    margin: 10px auto;
+    padding: 15px;
+    width: 80%;
+    max-width: 300px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .links {
+    display: none;
+    margin-top: 10px;
+  }
+  .links a {
+    color: #fff;
+    margin: 0 5px;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+
+<h1 class="wave-text">السلاطين</h1>
+
+<input type="text" id="search" placeholder="ابحث هنا..." onkeyup="filterProfiles()">
+
+<div id="profiles">
+  <div class="profile-card" onclick="toggleLinks(this)">
+    <h3>عجر مي</h3>
+    <div class="links">
+      <a href="#">TikTok</a>
+      <a href="#">Instagram</a>
+      <a href="#">Twitter</a>
+    </div>
+  </div>
+  
+  <div class="profile-card" onclick="toggleLinks(this)">
+    <h3>زورو</h3>
+    <div class="links">
+      <a href="#">TikTok</a>
+      <a href="#">Instagram</a>
+      <a href>Twitter</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleLinks(card) {
+    const links = card.querySelector('.links');
+    links.style.display = links.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function filterProfiles() {
+    const query = document.getElementById('search').value.toLowerCase();
+    const cards = document.querySelectorAll('.profile-card');
+    cards.forEach(card => {
+      const name = card.querySelector('h3').innerText.toLowerCase();
+      card.style.display = name.includes(query) ? 'block' : 'none';
+    });
+  }
+</script>
+
 </body>
 </html>
